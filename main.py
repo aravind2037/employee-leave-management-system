@@ -160,7 +160,29 @@ def manager_approval():
     save_leaves(leaves)
 
 
+def view_leave_balance():
+    """Display the leave balance of an employee."""
 
+    employee_id = input("Enter Employee ID: ")
+
+    total_leave = 20
+    used_leave = 0
+
+    leaves = load_leaves()
+
+    for leave in leaves:
+        if leave["employee_id"] == employee_id:
+            if leave["status"] == "Approved":
+                used_leave += leave["leave_days"]
+
+    remaining_leave = total_leave - used_leave
+
+    print("\n----- Employee Leave Balance -----")
+    print("Employee ID:", employee_id)
+    print("Total Leave:", total_leave)
+    print("Used Leave:", used_leave)
+    print("Remaining Leave:", remaining_leave)
+    
 
 def main():
     while True:
@@ -168,7 +190,8 @@ def main():
         print("1. Apply for Leave")
         print("2. View Leave Requests")
         print("3. Manager Approval")
-        print("4. Exit")
+        print("4. View Leave Balance")
+        print("5. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -182,13 +205,15 @@ def main():
             manager_approval()
 
         elif choice == "4":
+            view_leave_balance()
+
+        elif choice == "5":
             print("Thank you for using the system!")
             break
 
         else:
             print("Invalid choice. Please try again.")
 
-            
 
 if __name__ == "__main__":
     main()
