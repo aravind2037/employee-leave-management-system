@@ -29,6 +29,9 @@ def apply_leave():
 
     employee_id = input("Enter Employee ID: ")
     employee_name = input("Enter Employee Name: ")
+    leave_type = input("Enter Leave Type (Casual/Sick/Earned): ")
+    reason = input("Enter Reason for Leave: ")
+
 
     try:
         start_date = datetime.strptime(
@@ -60,12 +63,14 @@ def apply_leave():
         status = "Approved"
 
     leave_request = {
-        "employee_id": employee_id,
-        "employee_name": employee_name,
-        "start_date": start_date.strftime("%Y-%m-%d"),
-        "end_date": end_date.strftime("%Y-%m-%d"),
-        "leave_days": leave_days,
-        "status": status
+    "employee_id": employee_id,
+    "employee_name": employee_name,
+    "leave_type": leave_type,
+    "reason": reason,
+    "start_date": start_date.strftime("%Y-%m-%d"),
+    "end_date": end_date.strftime("%Y-%m-%d"),
+    "leave_days": leave_days,
+    "status": status
     }
 
     leaves.append(leave_request)
@@ -91,12 +96,14 @@ def view_leaves():
         print("--------------------------------")
         print("Employee ID:", leave["employee_id"])
         print("Employee Name:", leave["employee_name"])
+        print("Leave Type:", leave["leave_type"])
+        print("Reason:", leave["reason"])
         print("Start Date:", leave["start_date"])
         print("End Date:", leave["end_date"])
         print("Leave Days:", leave["leave_days"])
         print("Status:", leave["status"])
 
-
+        
 
 def manager_approval():
     """Allow manager to approve or reject pending requests."""
