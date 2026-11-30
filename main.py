@@ -29,6 +29,9 @@ def apply_leave():
 
     employee_id = input("Enter Employee ID: ")
     employee_name = input("Enter Employee Name: ")
+    leave_type = input("Enter Leave Type (Casual/Sick/Earned): ")
+    reason = input("Enter Reason for Leave: ")
+
 
     try:
         start_date = datetime.strptime(
@@ -60,12 +63,14 @@ def apply_leave():
         status = "Approved"
 
     leave_request = {
-        "employee_id": employee_id,
-        "employee_name": employee_name,
-        "start_date": start_date.strftime("%Y-%m-%d"),
-        "end_date": end_date.strftime("%Y-%m-%d"),
-        "leave_days": leave_days,
-        "status": status
+    "employee_id": employee_id,
+    "employee_name": employee_name,
+    "leave_type": leave_type,
+    "reason": reason,
+    "start_date": start_date.strftime("%Y-%m-%d"),
+    "end_date": end_date.strftime("%Y-%m-%d"),
+    "leave_days": leave_days,
+    "status": status
     }
 
     leaves.append(leave_request)
@@ -91,12 +96,14 @@ def view_leaves():
         print("--------------------------------")
         print("Employee ID:", leave["employee_id"])
         print("Employee Name:", leave["employee_name"])
+        print("Leave Type:", leave["leave_type"])
+        print("Reason:", leave["reason"])
         print("Start Date:", leave["start_date"])
         print("End Date:", leave["end_date"])
         print("Leave Days:", leave["leave_days"])
         print("Status:", leave["status"])
 
-
+        
 
 def manager_approval():
     """Allow manager to approve or reject pending requests."""
@@ -153,7 +160,40 @@ def manager_approval():
     save_leaves(leaves)
 
 
+def view_leave_balance():
+    """Display the leave balance of an employee."""
 
+    employee_id = input("Enter Employee ID: ")
+
+    total_leave = 20
+    used_leave = 0
+
+    leaves = load_leaves()
+
+    for leave in leaves:
+        if leave["employee_id"] == employee_id:
+            if leave["status"] == "Approved":
+                used_leave += leave["leave_days"]
+
+    remaining_leave = total_leave - used_leave
+
+    print("\n----- Employee Leave Balance -----")
+    print("Employee ID:", employee_id)
+    print("Total Leave:", total_leave)
+    print("Used Leave:", used_leave)
+    print("Remaining Leave:", remaining_leave)
+    
+
+
+def view_total_leave_requests():
+    """Display the total number of leave requests."""
+
+    leaves = load_leaves()
+
+    total_requests = len(leaves)
+
+    print("\n----- Leave Request Summary -----")
+    print("Total Leave Requests:", total_requests)
 
 def main():
     while True:
@@ -161,7 +201,9 @@ def main():
         print("1. Apply for Leave")
         print("2. View Leave Requests")
         print("3. Manager Approval")
-        print("4. Exit")
+        print("4. View Leave Balance")
+        print("5. View Total Leave Requests")
+        print("6. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -175,13 +217,18 @@ def main():
             manager_approval()
 
         elif choice == "4":
+            view_leave_balance()
+
+        elif choice == "5":
+            view_total_leave_requests()
+
+        elif choice == "6":
             print("Thank you for using the system!")
             break
 
         else:
             print("Invalid choice. Please try again.")
 
-            
 
 if __name__ == "__main__":
     main()
