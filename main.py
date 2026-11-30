@@ -184,6 +184,17 @@ def view_leave_balance():
     print("Remaining Leave:", remaining_leave)
     
 
+
+def view_total_leave_requests():
+    """Display the total number of leave requests."""
+
+    leaves = load_leaves()
+
+    total_requests = len(leaves)
+
+    print("\n----- Leave Request Summary -----")
+    print("Total Leave Requests:", total_requests)
+
 def main():
     while True:
         print("\n===== Employee Leave Management System =====")
@@ -191,7 +202,8 @@ def main():
         print("2. View Leave Requests")
         print("3. Manager Approval")
         print("4. View Leave Balance")
-        print("5. Exit")
+        print("5. View Total Leave Requests")
+        print("6. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -208,6 +220,9 @@ def main():
             view_leave_balance()
 
         elif choice == "5":
+            view_total_leave_requests()
+
+        elif choice == "6":
             print("Thank you for using the system!")
             break
 
